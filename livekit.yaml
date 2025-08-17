@@ -1,0 +1,28 @@
+port: 7880
+bind_addresses:
+  - ""
+
+keys:
+  devkey: devsecret
+
+redis:
+  address: redis:6379
+
+rtc:
+  port_range_start: 50000
+  port_range_end: 50100
+  use_external_ip: true
+  # For local development, we need to help LiveKit understand the network topology
+  tcp_port: 7881
+  enable_loopback_candidate: true
+  stun_servers:
+    - stun.l.google.com:19302
+    - stun1.l.google.com:19302
+
+logging:
+  level: info
+
+room:
+  max_participants: 10
+
+development: true

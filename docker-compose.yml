@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:alpine
+    container_name: livekit-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    networks:
+      - livekit-network
+    volumes:
+      - redis-data:/data
+    mem_limit: 1g
+    memswap_limit: 1g
+
+  hedra-agent:
+    build:
+      context: ./server/hedra
+      dockerfile: Dockerfile
+    container_name: hedra-agent
+    env_file:
+      - ./server/hedra/.env
+    environment:
+      - LIVEKIT_HOST=wss://aishark-fnmrjz5d.livekit.cloud
+      - LIVEKIT_URL=wss://aishark-fnmrjz5d.livekit.cloud
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - redis
+    networks:
+      - livekit-network
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    mem_limit: 6g
+    memswap_limit: 6g
+    cpus: '2.0'
+    healthcheck:
+      test: ["CMD", "python", "-c", "import livekit.agents; print('healthy')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  livekit-network:
+    driver: bridge
+
+volumes:
+  redis-data:

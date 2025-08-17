@@ -1,0 +1,16 @@
+packages:
+  - .
+  - server
+
+onlyBuiltDependencies:
+  - '@sentry-internal/node-cpu-profiler'
+  - '@sentry/cli'
+  - '@tailwindcss/oxide'
+  - bufferutil
+  - core-js
+  - esbuild
+  - ffmpeg-static
+  - keccak
+  - sharp
+  - supabase
+  - utf-8-validate

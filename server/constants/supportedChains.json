@@ -1,0 +1,54 @@
+{
+  "supportedChains": [
+    {
+      "chainId": 1,
+      "name": "Ethereum",
+      "key": "ethereum",
+      "usdcAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "usdcDecimals": 6,
+      "rpcUrl": "ETHEREUM_RPC_URL",
+      "blockExplorer": "https://etherscan.io",
+      "blockExplorerName": "Etherscan"
+    },
+    {
+      "chainId": 42161,
+      "name": "Arbitrum",
+      "key": "arbitrum",
+      "usdcAddress": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "usdcDecimals": 6,
+      "rpcUrl": "ARBITRUM_RPC_URL",
+      "blockExplorer": "https://arbiscan.io",
+      "blockExplorerName": "Arbiscan"
+    },
+    {
+      "chainId": 10,
+      "name": "Optimism",
+      "key": "optimism",
+      "usdcAddress": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      "usdcDecimals": 6,
+      "rpcUrl": "OPTIMISM_RPC_URL",
+      "blockExplorer": "https://optimistic.etherscan.io",
+      "blockExplorerName": "Optimism Explorer"
+    },
+    {
+      "chainId": 8453,
+      "name": "Base",
+      "key": "base",
+      "usdcAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "usdcDecimals": 6,
+      "rpcUrl": "BASE_RPC_URL",
+      "blockExplorer": "https://basescan.org",
+      "blockExplorerName": "BaseScan"
+    },
+    {
+      "chainId": 43114,
+      "name": "Avalanche",
+      "key": "avalanche",
+      "usdcAddress": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+      "usdcDecimals": 6,
+      "rpcUrl": "AVALANCHE_RPC_URL",
+      "blockExplorer": "https://snowtrace.io",
+      "blockExplorerName": "Snowtrace"
+    }
+  ]
+}
